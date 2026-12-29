@@ -26,11 +26,13 @@ show_cpu_info(){
 	else
 		cpu_usage=$(printf "%.2f%%" "$cpu_usage")
 	fi
-	echo "$modelname"
-	echo "$arch"
-	echo "$cpu_cores"
-	echo "$cpu_threads"
-	echo "$cpu_max"
-	echo "$cpu_usage"
+	print_item "Model name:" "$modelname"
+	print_item "Architecture:" "$arch"
+	print_item "CPU cores:" "$cpu_cores"
+	print_item "CPU threads:" "$cpu_threads"
+	print_item "CPU capacity:" "$cpu_max"
+	print_item "CPU usage:" "$cpu_usage"
 }
-show_cpu_info
+if ! (return 2>/dev/null); then
+	show_cpu_info
+fi
